@@ -16,4 +16,4 @@ record PaperMetadata(
 
 record OpenAlexCandidate(String openAlexId, String arxivId, long citationCount) {}
 
-record RunPaperWork(String arxivId, String direction, int layer) {}
+record RunPaperWork(String arxivId, String direction, int layer, int attempts) {}

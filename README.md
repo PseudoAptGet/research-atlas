@@ -6,7 +6,7 @@ Research Atlas builds an arXiv-only paper corpus by following citations from a s
 
 Requirements: Java 21+, Maven, Node.js, and local PostgreSQL.
 
-The configured database is `temp_experimentation` on localhost. Set `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME`, and `SPRING_DATASOURCE_PASSWORD` to use another database. Flyway creates the `update_reader` schema and applies the new paper corpus migration. Earlier migrations are retained as database history; their source-management endpoints are no longer part of the app.
+The configured database is `temp_experimentation` on localhost. Set `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME`, and `SPRING_DATASOURCE_PASSWORD` to use another database. Flyway creates the `update_reader` schema and applies versioned migrations. V4 removes the unused legacy `sources` and `articles` tables; `flyway_schema_history` remains so Flyway can track applied migrations.
 
 ```sh
 cd frontend && npm install

@@ -54,10 +54,10 @@ class CrawlRepository {
                 SET work_status = 'processing', attempts = attempts + 1, updated_at = CURRENT_TIMESTAMP
                 FROM next_paper n
                 WHERE p.run_id = n.run_id AND p.arxiv_id = n.arxiv_id
-                RETURNING p.arxiv_id, p.direction, p.layer
+                RETURNING p.arxiv_id, p.direction, p.layer, p.attempts
                 """)
                 .param("runId", runId)
-                .query((rs, row) -> new RunPaperWork(rs.getString(1), rs.getString(2), rs.getInt(3)))
+                .query((rs, row) -> new RunPaperWork(rs.getString(1), rs.getString(2), rs.getInt(3), rs.getInt(4)))
                 .optional();
     }
 
